@@ -1,0 +1,110 @@
+/* ================= PORTFOLIO (COLOR IMPROVED) ================= */
+
+.portfolio{
+    padding: 90px 50px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+
+    /* soft light gradient background */
+    background: linear-gradient(135deg, #f8fafc, #eef2ff);
+}
+
+/* CARD */
+.p-card{
+    background: #ffffff;
+    padding: 38px 28px;
+    border-radius: 16px;
+
+    /* soft professional shadow */
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+
+    border: 1px solid rgba(102, 126, 234, 0.15);
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* LEFT COLOR STRIP */
+.p-card::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+
+    /* gradient accent (main theme match) */
+    background: linear-gradient(180deg, #667eea, #764ba2);
+}
+
+/* HOVER EFFECT */
+.p-card:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 20px 45px rgba(102, 126, 234, 0.25);
+    border-color: rgba(102, 126, 234, 0.4);
+}
+
+/* SOFT BACKGROUND GLOW */
+.p-card::after{
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.12), transparent 60%);
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.p-card:hover::after{
+    opacity: 1;
+}
+
+/* TITLE */
+.p-card h3{
+    font-size: 20px;
+    margin-bottom: 12px;
+
+    /* dark navy (premium look) */
+    color: #0f172a;
+    font-weight: 700;
+}
+
+/* TEXT */
+.p-card p{
+    font-size: 15px;
+    color: #475569; /* soft gray-blue */
+    line-height: 1.7;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px){
+
+    .portfolio{
+        padding: 60px 20px;
+        gap: 20px;
+    }
+
+    .p-card{
+        padding: 25px 20px;
+    }
+
+    .p-card h3{
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px){
+
+    .portfolio{
+        grid-template-columns: 1fr;
+        padding: 40px 15px;
+    }
+}
